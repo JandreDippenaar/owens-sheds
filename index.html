@@ -253,7 +253,7 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
       <div class="review-top"><h2>What customers say</h2>
         <div class="steps"><button type="button" data-step="-1" aria-label="Previous reviews">&larr;</button><button type="button" data-step="1" aria-label="More reviews">&rarr;</button></div>
       </div>
-      <p class="sample-note" hidden>Demo only: these are example reviews, not real customers. Visitors to the normal site do not see them.</p>
+      <p class="sample-note" hidden>These are examples, not real customers. Real reviews are coming soon.</p>
       <div class="review-grid" tabindex="0" role="region" aria-label="Customer reviews"></div>
     </div>
   </section>
@@ -286,7 +286,7 @@ document.querySelectorAll("[data-item]").forEach(a => a.href = waLink(`Hi Owen, 
 
 // Reviews. Add real ones like this: { stars: 5, name: "Thandi", area: "Grassy Park", text: "..." }
 // photo is optional, e.g. photo: "images/thandi.jpg".
-// Anything marked "sample: true" is an example. It is labelled, and only shows on your own computer or at the ?demo link.
+// Anything marked "sample: true" is labelled as an example, and disappears as soon as one real review is added.
 const REVIEWS = [
   { sample: true, stars: 5, name: "Example customer", area: "Grassy Park", text: "Shed was up in one morning and the yard was left tidy. The door closes properly and everything fits." },
   { sample: true, stars: 4, name: "Example customer", area: "Brackenfell", text: "Good solid tool shed for the price. Arrived a little later than planned, but Owen kept me updated on WhatsApp." },
@@ -295,8 +295,7 @@ const REVIEWS = [
   { sample: true, stars: 5, name: "Example customer", area: "Cape Town", text: "Our ground is uneven, so the shed was raised on blocks and levelled. Very neat work." },
   { sample: true, stars: 4, name: "Example customer", area: "Parow", text: "The kennel is well made and the dogs love the porch. Quick replies and easy to deal with." },
 ];
-const isPreview = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname) || new URLSearchParams(location.search).has("demo");
-const reviews = REVIEWS.filter(r => !r.sample || isPreview);
+const real = REVIEWS.filter(r => !r.sample), reviews = real.length ? real : REVIEWS;
 const faces = [["#e8a878", "#12263a"], ["#8d5a3b", "#b8430d"], ["#c98a5e", "#2f6f8f"], ["#6b4430", "#42566a"]];
 reviews.forEach((r, i) => {
   const [skin, top] = faces[i % faces.length];
