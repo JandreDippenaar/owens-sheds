@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owen's Sheds | Scroll to build</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 12v15h22V15zM3 8l26 4v3L3 11z' fill='%23101418'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101418;--soft:#59636c;--paper:#f8f9fa;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{font:400 1.0625rem/1.5 Archivo,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+#track{height:1150vh}
+canvas{position:fixed;inset:0;width:100%;height:100lvh;display:block}
+header{position:fixed;z-index:3;top:0;left:0;padding:26px var(--pad)}
+header a{font-weight:800;font-stretch:118%;font-size:1.15rem;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.step{position:fixed;z-index:2;left:var(--pad);top:50%;width:min(31vw,430px);transform:translateY(-50%);visibility:hidden;opacity:0}
+h1,h2{font-weight:800;font-stretch:118%;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.4rem,4.7vw,4.5rem)}
+h2{font-size:clamp(1.9rem,3.5vw,3.3rem)}
+.step p{margin-top:16px;color:var(--soft);font-size:1.15rem;max-width:30ch;text-wrap:pretty}
+#end{top:32%}
+#end p{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border-radius:8px;background:#25d366;color:#06230f;font:700 1.05rem/1.2 Archivo,sans-serif;text-decoration:none}
+.btn:hover{background:#3be07a}
+.plain{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.plain:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Progress is a tape measure marked in time: one tick is ten minutes */
+#tape{position:fixed;z-index:2;left:var(--pad);right:var(--pad);bottom:24px;height:44px;pointer-events:none}
+#tape i{position:absolute;bottom:0;width:1px;height:8px;background:var(--ink);opacity:.35}
+#tape i.h{height:16px;opacity:1}
+#mark{position:absolute;left:0;bottom:0;width:100%;height:26px}
+#mark b{position:absolute;left:0;bottom:0;width:3px;height:26px;background:var(--ink)}
+#mark output{position:absolute;bottom:20px;left:10px;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#mark.flip output{left:auto;right:calc(100% + 7px)}
+
+@media(max-width:800px){
+  .step{top:84px;width:auto;right:var(--pad);transform:none}
+  .step p{margin-top:10px;font-size:1.05rem;max-width:34ch}
+  #end{top:84px}
+  #end .actions{margin-top:18px}
+  .btn{flex:1 1 auto;min-height:50px;padding:10px 16px}
+}
+/* No WebGL: plain readable page */
+.flat #track,.flat canvas,.flat #tape{display:none}
+.flat .step,.flat header{position:static;visibility:visible;opacity:1;transform:none;width:auto;padding:28px var(--pad)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><a href="../index.html">Owen's Sheds</a></header>
+<main>
+  <section class="step" data-at="0 .05"><h1>Watch your shed go up</h1><p>This is a plan for a 3 by 3 metre shed. Scroll to build it.</p></section>
+  <section class="step" data-at=".075 .145"><h2>Start level</h2><p>Concrete blocks keep the timber up off the ground.</p></section>
+  <section class="step" data-at=".165 .275"><h2>Lay the floor</h2><p>Bearers and joists first, then the boards on top.</p></section>
+  <section class="step" data-at=".295 .415"><h2>Raise the frame</h2><p>Uprights mark out the walls, the door and the window.</p></section>
+  <section class="step" data-at=".435 .595"><h2>Close it in</h2><p>Each board overlaps the one below, so rain runs off.</p></section>
+  <section class="step" data-at=".615 .685"><h2>Hang the door</h2><p>Planked and bolted, with a window for daylight.</p></section>
+  <section class="step" data-at=".705 .795"><h2>Put the lid on</h2><p>Ribbed metal sheets, sloped to drain off the back.</p></section>
+  <section class="step" data-at=".815 .915"><h2>Now the stain</h2><p>One board at a time, until the grain comes through.</p></section>
+  <section class="step" id="end" data-at=".95 2"><h2>Yours in 2 to 3 hours</h2><p>From R3,000, delivered and installed in Cape Town and surrounding areas.</p>
+    <div class="actions"><a class="btn" href="https://wa.me/27676619661?text=Hi%20Owen%2C%20I'd%20like%20a%20price%20for%20a%20shed.%20My%20area%20is%3A%20">WhatsApp Owen</a><a class="btn plain" href="../index.html#planner-section">Pick your size</a></div></section>
+</main>
+<div id="tape" aria-hidden="true"><div id="mark"><b></b><output></output></div></div>
+<div id="track"></div>
+<script type="module" src="build.js"></script>
+</body>
+</html>
