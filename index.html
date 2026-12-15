@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owen's Sheds | Garden sheds, tool sheds and wendy houses in Cape Town</title>
-<meta name="description" content="Garden sheds, tool sheds and wendy houses in Cape Town, in all shapes and sizes, from R3,000 including delivery and installation. Installed in 2 to 3 hours. WhatsApp Owen for a price.">
+<meta name="description" content="Garden sheds, tool sheds and wendy houses in Cape Town and surrounding areas, in all shapes and sizes, from R3,000 including delivery and installation. Installed in 2 to 3 hours. WhatsApp Owen for a price.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Owen's Sheds: from R3,000, delivered and installed">
 <meta property="og:description" content="All shapes and sizes. Installed in 2 to 3 hours. WhatsApp Owen for a price.">
@@ -71,6 +71,7 @@ h1{font-size:clamp(2.5rem,5.1vw,4.6rem)}
 figcaption{margin-top:12px;color:var(--ink-soft)}
 
 .range{padding-top:0}
+.jump{display:block;width:fit-content;margin-top:18px;padding-block:6px;font-weight:600;text-underline-offset:4px}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:44px}
 .item{text-decoration:none;display:block}
 .item img{width:100%;aspect-ratio:1.1;object-fit:cover;border-radius:6px}
@@ -91,7 +92,9 @@ figcaption{margin-top:12px;color:var(--ink-soft)}
 .stars i{color:#9fb0bb;font-style:normal}
 
 .planner{background:var(--zinc)}
-.planner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,6vw,88px);align-items:center}
+.planner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);grid-template-areas:"head view" "form view";grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,64px)}
+.planner-head{grid-area:head}.planner-view{grid-area:view;align-self:center}.planner-form{grid-area:form}
+#planner-section{scroll-margin-top:60px}
 form{margin-top:32px;display:grid;gap:26px}
 .field label{display:flex;justify-content:space-between;font-weight:600}
 output{font-weight:800;font-variant-numeric:tabular-nums}
@@ -99,12 +102,15 @@ input[type=range]{width:100%;height:32px;margin:6px 0 0;accent-color:var(--stain
 .check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}
 .check input{width:24px;height:24px;margin:0;accent-color:var(--stain)}
 .note{color:var(--ink-soft);margin-top:18px;max-width:46ch}
-#drawing{width:100%;height:auto}
-#drawing text{font:700 .24px Archivo,sans-serif;fill:var(--ink)}
+#drawing{width:100%;height:auto;border-radius:10px;user-select:none;-webkit-user-select:none}
+#drawing text{font:700 .28px Archivo,sans-serif;fill:var(--ink)}
+.handle{cursor:grab;touch-action:none}
+.handle.on{cursor:grabbing}
+.knob{fill:#fff;stroke:var(--stain);stroke-width:.06}
+.handle path{fill:none;stroke:var(--stain);stroke-width:.05;stroke-linecap:round;stroke-linejoin:round}
+.handle:hover .knob,.handle.on .knob{fill:#ffe9a8}
 
-.how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.how-grid img{width:100%;border-radius:6px}
-ol{list-style:none;counter-reset:s;margin:36px 0 0;padding:0}
+ol{list-style:none;counter-reset:s;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px}
 li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding-block:20px;border-top:1px solid var(--zinc-line)}
 li::before{content:counter(s);font-weight:800;font-stretch:118%;font-size:1.5rem;line-height:1.1;color:var(--stain)}
 li p{color:var(--ink-soft)}
@@ -118,7 +124,10 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
 .float.off{opacity:0;visibility:hidden}
 
 @media(max-width:860px){
-  .hero,.planner-grid,.how-grid{grid-template-columns:minmax(0,1fr)}
+  .hero,.planner-grid,ol{grid-template-columns:minmax(0,1fr)}
+  .planner-grid{grid-template-areas:"head" "view" "form";grid-template-rows:auto}
+  .planner-view{margin-top:28px;margin-inline:calc(var(--gutter)*-1)}
+  #drawing{border-radius:0}
   .hero-text{padding:52px var(--gutter) 36px}
   .hero-photo{min-height:0;height:min(100vw,560px)}
   .facts dl{grid-template-columns:1fr;justify-content:start;gap:20px;padding-block:30px}
@@ -146,11 +155,37 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
   <section class="hero">
     <div class="hero-text">
       <h1>Your new shed, up in 2 to 3 hours</h1>
-      <p>Garden sheds, tool sheds and wendy houses in all shapes and sizes, from R3,000. Owen comes to you, and delivery and installation are in the price.</p>
+      <p>Garden sheds, tool sheds and wendy houses in all shapes and sizes, from R3,000. Owen comes to you in Cape Town and surrounding areas, and delivery and installation are in the price.</p>
       <a class="btn" data-wa data-main href="https://wa.me/27676619661"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp Owen for a price</a>
+      <a class="jump" href="#planner-section">Or design your shed first</a>
     </div>
     <div class="hero-photo">
-      <img src="images/shed-natural-1230.webp" srcset="images/shed-natural-700.webp 700w, images/shed-natural-1230.webp 1230w" sizes="(max-width:860px) 100vw, 50vw" width="1230" height="1278" fetchpriority="high" alt="Timber shed with a window, a plank door and a sloping metal roof, standing on gravel">
+      <img src="images/shed-blocks-882.webp" width="882" height="945" fetchpriority="high" alt="Timber shed with a window and a plank door, raised on concrete blocks under trees">
+    </div>
+  </section>
+
+  <section class="section planner" id="planner-section">
+    <div class="wrap planner-grid">
+      <div class="planner-head">
+        <h2>Drag your shed to size</h2>
+        <p class="lead">Pull the round handles on the shed, or use the sliders. Then send it to Owen and he'll reply with a price.</p>
+      </div>
+      <div class="planner-view">
+        <svg id="drawing" viewBox="0 .75 8.6 4.75" role="img" aria-label="Sketch of a shed">
+          <g id="art"></g>
+          <g class="handle" id="hw"><circle r=".6" fill="transparent"/><circle class="knob" r=".27"/><path d="M-.14 0H.14M-.07-.07-.14 0l.07.07M.07-.07.14 0 .07.07"/></g>
+          <g class="handle" id="hd"><circle r=".6" fill="transparent"/><circle class="knob" r=".27"/><path transform="rotate(-31)" d="M-.14 0H.14M-.07-.07-.14 0l.07.07M.07-.07.14 0 .07.07"/></g>
+        </svg>
+      </div>
+      <div class="planner-form">
+        <form id="planner">
+          <div class="field"><label for="w">Width <output id="wo" for="w">3 m</output></label><input type="range" id="w" min="1" max="6" step="0.5" value="3"></div>
+          <div class="field"><label for="d">Depth <output id="do" for="d">3 m</output></label><input type="range" id="d" min="1" max="4" step="0.5" value="3"></div>
+          <label class="check"><input type="checkbox" id="win" checked>Include a window</label>
+          <a class="btn" id="send" data-main href="https://wa.me/27676619661"><svg aria-hidden="true"><use href="#wa"/></svg><span>Ask for a price on 3 x 3 m</span></a>
+        </form>
+        <p class="note">Need something bigger, or an unusual shape? Describe it on WhatsApp.</p>
+      </div>
     </div>
   </section>
 
@@ -166,9 +201,9 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
     <div class="wrap">
       <h2>A look at the sheds</h2>
       <div class="gallery">
-        <figure style="--r:.95"><img loading="lazy" src="images/shed-blocks-882.webp" width="882" height="945" alt="Timber shed with a single window and bolted door, raised on concrete blocks under trees"><figcaption>Raised on blocks, with a single window</figcaption></figure>
-        <figure style="--r:.8"><img loading="lazy" src="images/shed-red-1000.webp" width="1000" height="987" style="object-position:60% 50%" alt="Red-stained timber shed with a double window, with a man standing at its open door"><figcaption>Red stain, with a double window</figcaption></figure>
-        <figure style="--r:.75"><img loading="lazy" src="images/shed-garden-842.webp" width="842" height="1195" alt="Orange-stained timber shed on a concrete slab beside a lawn"><figcaption>On a slab in the garden</figcaption></figure>
+        <figure style="--r:.85"><img loading="lazy" src="images/shed-red-1000.webp" width="1000" height="987" style="object-position:60% 50%" alt="Red-stained timber shed with a double window, with a man standing at its open door"><figcaption>Red stain, with a double window</figcaption></figure>
+        <figure style="--r:1.35"><img loading="lazy" src="images/shed-corner-892.webp" width="892" height="639" alt="Timber shed with a double window, installed on paving in the corner of a walled yard"><figcaption>Fitted into the corner of a yard</figcaption></figure>
+        <figure style="--r:.82"><img loading="lazy" src="images/shed-small.webp" width="586" height="700" alt="Small red-stained shed with a dark plank door and a bolt"><figcaption>A small one, with a bolt on the door</figcaption></figure>
       </div>
     </div>
   </section>
@@ -188,25 +223,8 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
     </div>
   </section>
 
-  <section class="section planner">
-    <div class="wrap planner-grid">
-      <div>
-        <h2>What size do you need?</h2>
-        <p class="lead">Set a rough size and send it to Owen. He'll reply with a price.</p>
-        <form id="planner">
-          <div class="field"><label for="w">Width <output id="wo" for="w">3 m</output></label><input type="range" id="w" min="1" max="6" step="0.5" value="3"></div>
-          <div class="field"><label for="d">Depth <output id="do" for="d">2 m</output></label><input type="range" id="d" min="1" max="4" step="0.5" value="2"></div>
-          <label class="check"><input type="checkbox" id="win" checked>Include a window</label>
-          <a class="btn" id="send" data-main href="https://wa.me/27676619661"><svg aria-hidden="true"><use href="#wa"/></svg><span>Ask for a price on 3 x 2 m</span></a>
-        </form>
-        <p class="note">Need something bigger, or an unusual shape? Describe it on WhatsApp.</p>
-      </div>
-      <div class="planner-view"><svg id="drawing" viewBox="0 0 8.6 5" overflow="visible" role="img" aria-label="Sketch of a shed"></svg></div>
-    </div>
-  </section>
-
   <section class="section">
-    <div class="wrap how-grid">
+    <div class="wrap">
       <div>
         <h2>How it works</h2>
         <ol>
@@ -215,7 +233,6 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
           <li><div><h3>Owen comes to you</h3><p>Your shed is installed at your place in 2 to 3 hours. Pay by cash or EFT.</p></div></li>
         </ol>
       </div>
-      <img loading="lazy" src="images/shed-corner-892.webp" width="892" height="639" alt="Timber shed with a double window, installed on paving in the corner of a walled yard">
     </div>
   </section>
 
@@ -235,7 +252,7 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
   </section>
 </main>
 
-<footer><div class="wrap">Owen's Sheds, Cape Town. Sheds from R3,000, including delivery and installation. Pay by cash or EFT.</div></footer>
+<footer><div class="wrap">Owen's Sheds, Cape Town and surrounding areas. Sheds from R3,000, including delivery and installation. Pay by cash or EFT.</div></footer>
 
 <a class="btn float off" data-wa href="https://wa.me/27676619661"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp Owen</a>
 
@@ -282,13 +299,16 @@ document.querySelector(".sample-note").hidden = !reviews.some(r => r.sample);
 function draw() {
   const w = +$("w").value, d = +$("d").value, win = $("win").checked;
   const H = 2.2, fall = .12 * d, dx = .5 * d, dy = .3 * d;
-  const x0 = (8.6 - w - dx) / 2, y0 = 4.4;
+  const x0 = (8.6 - w - dx) / 2, y0 = 4.7;
   const pts = a => a.map(p => p.map(n => n.toFixed(3)).join()).join(" ");
   const poly = (a, fill) => `<polygon points="${pts(a)}" fill="${fill}"/>`;
   const line = (a, b, c, t) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${t}"/>`;
   const front = (x, y) => [x0 + x, y0 - y];                        // metres along, metres up
   const side = (z, y) => [x0 + w + z * dx, y0 - z * dy - y];       // z from 0 (front) to 1 (back)
-  let s = poly([front(-.15, -.06), front(w, -.06), side(1, -.06), [x0 + w + dx + .5, y0 - dy + .12], [x0 + w + .3, y0 + .16], [x0, y0 + .16]], "#cfd9df");
+  let s = `<rect y=".7" width="8.6" height="2.5" fill="#a9d5f5"/><rect y="3" width="8.6" height="2.6" fill="#93bd6c"/><rect y="2.15" width="8.6" height=".9" fill="#c3cace"/>`;
+  for (let y = 2.15; y < 3; y += .3) s += line([0, y], [8.6, y], "#a3adb3", .02);
+  for (let x = .5; x < 8.6; x += 1.5) s += `<rect x="${x}" y="2.08" width=".13" height=".97" fill="#b2bbc0"/>`;
+  s += poly([front(-.15, -.06), front(w, -.06), side(1, -.06), [x0 + w + dx + .5, y0 - dy + .12], [x0 + w + .3, y0 + .16], [x0, y0 + .16]], "#6f9950");
   s += poly([front(0, 0), front(w, 0), front(w, H), front(0, H)], "#e27a35");
   s += poly([side(0, 0), side(1, 0), side(1, H - fall), side(0, H)], "#b9541b");
   for (let y = .14; y < H - .02; y += .14) {
@@ -322,13 +342,31 @@ function draw() {
   s += poly([front(-.12, H - .07), front(w + .06, H - .07), front(w + .06, H + .02), front(-.12, H + .02)], "#7c8f9c");
   s += `<text x="${x0 + w / 2}" y="${y0 + .46}" text-anchor="middle">${w} m</text>`;
   s += `<text x="${x0 + w + dx / 2 + .25}" y="${y0 - dy / 2 + .36}">${d} m</text>`;
-  $("drawing").innerHTML = s;
+  $("art").innerHTML = s;
+  $("hw").setAttribute("transform", `translate(${x0} ${y0 - 1.1})`);
+  $("hd").setAttribute("transform", `translate(${x0 + w + dx} ${y0 - dy - 1})`);
   $("drawing").setAttribute("aria-label", `Sketch of a shed ${w} metres wide and ${d} metres deep${win ? ", with a window" : ""}`);
   $("wo").textContent = w + " m";
   $("do").textContent = d + " m";
   $("send").querySelector("span").textContent = `Ask for a price on ${w} x ${d} m`;
   $("send").href = waLink(`Hi Owen, I'd like a price for a shed, about ${w} m wide x ${d} m deep, ${win ? "with" : "without"} a window. My area is: `);
 }
+// Dragging: the sketch stays centred, so each handle's movement is converted back into metres
+function drag(handle, input, toMetres) {
+  const g = $(handle), point = e => new DOMPoint(e.clientX, e.clientY).matrixTransform($("drawing").getScreenCTM().inverse());
+  let from = null;
+  g.addEventListener("pointerdown", e => { e.preventDefault(); g.setPointerCapture(e.pointerId); from = { p: point(e), v: +$(input).value }; g.classList.add("on"); });
+  g.addEventListener("pointermove", e => {
+    if (!from) return;
+    const p = point(e);
+    $(input).value = from.v + toMetres(p.x - from.p.x, p.y - from.p.y); // the slider clamps and snaps to 0.5 m
+    draw();
+  });
+  ["pointerup", "pointercancel"].forEach(t => g.addEventListener(t, () => { from = null; g.classList.remove("on"); }));
+}
+drag("hw", "w", x => -2 * x);
+drag("hd", "d", (x, y) => (.25 * x - .3 * y) / .1525);
+
 $("planner").addEventListener("input", draw);
 $("planner").addEventListener("submit", e => e.preventDefault());
 draw();
