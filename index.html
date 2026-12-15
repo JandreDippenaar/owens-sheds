@@ -83,7 +83,14 @@ figcaption{margin-top:12px;color:var(--ink-soft)}
 
 .reviews{border-top:1px solid var(--zinc-line)}
 .sample-note{margin-top:20px;padding:12px 16px;background:#ffe9a8;border-radius:6px;font-weight:600}
-.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.review-top{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.steps{display:flex;gap:10px}
+.steps button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:700 1.25rem/1 Archivo,sans-serif;cursor:pointer}
+.steps button:hover{background:var(--ink);color:var(--white)}
+.review-grid{display:flex;gap:20px;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:14px}
+.review{flex:0 0 min(380px,84%);scroll-snap-align:start}
+.stars b{float:right;font:600 .8rem/1 Archivo,sans-serif;letter-spacing:0;color:var(--ink);background:#ffe9a8;padding:6px 9px;border-radius:4px}
+#reviews{scroll-margin-top:60px}
 .review{margin:0;padding:28px;background:var(--zinc);border-radius:8px;display:flex;flex-direction:column;gap:16px}
 .review blockquote{margin:0;font-size:1.125rem}
 .review figcaption{display:flex;align-items:center;gap:14px;margin-top:auto}
@@ -137,14 +144,14 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
   .hero-text{padding:52px var(--gutter) 36px}
   .hero-photo{min-height:0;height:min(100vw,560px)}
   .facts dl{grid-template-columns:1fr;justify-content:start;gap:20px;padding-block:30px}
-  .review-grid{grid-template-columns:minmax(0,1fr)}
+  .steps{display:none}
   .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
   .item-row{flex-direction:column;gap:0;font-size:1rem}
   .gallery{flex-direction:column;gap:32px}
   .gallery figure{flex:none}
 }
 @media(max-width:480px){.hero .btn,.planner .btn,.close .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -243,9 +250,11 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
 
   <section class="section reviews" id="reviews" hidden>
     <div class="wrap">
-      <h2>What customers say</h2>
-      <p class="sample-note" hidden>Preview only: these are placeholders. They are hidden on the live site until you add real reviews.</p>
-      <div class="review-grid"></div>
+      <div class="review-top"><h2>What customers say</h2>
+        <div class="steps"><button type="button" data-step="-1" aria-label="Previous reviews">&larr;</button><button type="button" data-step="1" aria-label="More reviews">&rarr;</button></div>
+      </div>
+      <p class="sample-note" hidden>Demo only: these are example reviews, not real customers. Visitors to the normal site do not see them.</p>
+      <div class="review-grid" tabindex="0" role="region" aria-label="Customer reviews"></div>
     </div>
   </section>
 
@@ -275,22 +284,25 @@ if (/^27\d{9}$/.test(WHATSAPP_NUMBER))
 
 document.querySelectorAll("[data-item]").forEach(a => a.href = waLink(`Hi Owen, I'd like a price for ${a.dataset.item}. My area is: `));
 
-// Reviews. Replace these placeholders with real ones and delete "sample: true".
-// photo is optional, e.g. "images/thandi.jpg". Samples only show when you open the site on your own computer.
+// Reviews. Add real ones like this: { stars: 5, name: "Thandi", area: "Grassy Park", text: "..." }
+// photo is optional, e.g. photo: "images/thandi.jpg".
+// Anything marked "sample: true" is an example. It is labelled, and only shows on your own computer or at the ?demo link.
 const REVIEWS = [
-  { sample: true, stars: 5, name: "Customer name", area: "Suburb", text: "Placeholder for a 5-star review. A couple of sentences about the shed and how the installation went will fit here." },
-  { sample: true, stars: 4, name: "Customer name", area: "Suburb", text: "Placeholder for a 4-star review. Ask the customer what they use the shed for and what they liked." },
-  { sample: true, stars: 5, name: "Customer name", area: "Suburb", text: "Placeholder for a 5-star review. Short and specific works best." },
-  { sample: true, stars: 4, name: "Customer name", area: "Suburb", text: "Placeholder for a 4-star review. This could be about a wendy house, a bench or a kennel." },
+  { sample: true, stars: 5, name: "Example customer", area: "Grassy Park", text: "Shed was up in one morning and the yard was left tidy. The door closes properly and everything fits." },
+  { sample: true, stars: 4, name: "Example customer", area: "Brackenfell", text: "Good solid tool shed for the price. Arrived a little later than planned, but Owen kept me updated on WhatsApp." },
+  { sample: true, stars: 5, name: "Example customer", area: "Mitchells Plain", text: "Sent the size on WhatsApp, got a price, and the wendy house was installed that same week." },
+  { sample: true, stars: 4, name: "Example customer", area: "Stellenbosch", text: "Happy with the picnic bench. I would have liked more colours to choose from, but it is sturdy." },
+  { sample: true, stars: 5, name: "Example customer", area: "Cape Town", text: "Our ground is uneven, so the shed was raised on blocks and levelled. Very neat work." },
+  { sample: true, stars: 4, name: "Example customer", area: "Parow", text: "The kennel is well made and the dogs love the porch. Quick replies and easy to deal with." },
 ];
-const isPreview = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+const isPreview = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname) || new URLSearchParams(location.search).has("demo");
 const reviews = REVIEWS.filter(r => !r.sample || isPreview);
 const faces = [["#e8a878", "#12263a"], ["#8d5a3b", "#b8430d"], ["#c98a5e", "#2f6f8f"], ["#6b4430", "#42566a"]];
 reviews.forEach((r, i) => {
   const [skin, top] = faces[i % faces.length];
   const card = document.createElement("figure");
   card.className = "review";
-  card.innerHTML = `<div class="stars" role="img" aria-label="${r.stars} out of 5 stars">${"\u2605".repeat(r.stars)}<i>${"\u2605".repeat(5 - r.stars)}</i></div><blockquote></blockquote><figcaption>${r.photo ? `<img alt="">` : `<svg class="face" viewBox="0 0 52 52" aria-hidden="true"><path fill="#a9d5f5" d="M0 0h52v52H0z"/><circle cx="26" cy="21" r="10" fill="${skin}"/><path d="M6 54a20 19 0 0 1 40 0z" fill="${top}"/></svg>`}<span><strong></strong><span></span></span></figcaption>`;
+  card.innerHTML = `<div class="stars" role="img" aria-label="${r.stars} out of 5 stars${r.sample ? ", example review" : ""}">${"\u2605".repeat(r.stars)}<i>${"\u2605".repeat(5 - r.stars)}</i>${r.sample ? `<b>Example</b>` : ""}</div><blockquote></blockquote><figcaption>${r.photo ? `<img alt="">` : `<svg class="face" viewBox="0 0 52 52" aria-hidden="true"><path fill="#a9d5f5" d="M0 0h52v52H0z"/><circle cx="26" cy="21" r="10" fill="${skin}"/><path d="M6 54a20 19 0 0 1 40 0z" fill="${top}"/></svg>`}<span><strong></strong><span></span></span></figcaption>`;
   if (r.photo) card.querySelector("img").src = r.photo;
   card.querySelector("blockquote").textContent = r.text;
   card.querySelector("strong").textContent = r.name;
@@ -299,6 +311,11 @@ reviews.forEach((r, i) => {
 });
 $("reviews").hidden = !reviews.length;
 document.querySelector(".sample-note").hidden = !reviews.some(r => r.sample);
+document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
+  const row = document.querySelector(".review-grid");
+  row.scrollBy({ left: b.dataset.step * (row.firstElementChild.offsetWidth + 20) });
+}));
+if (location.hash === "#reviews" && reviews.length) addEventListener("load", () => $("reviews").scrollIntoView());
 
 // Shed sketch, drawn to scale: 1 unit = 1 metre
 function draw() {
