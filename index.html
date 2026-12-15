@@ -71,7 +71,8 @@ h1{font-size:clamp(2.5rem,5.1vw,4.6rem)}
 figcaption{margin-top:12px;color:var(--ink-soft)}
 
 .range{padding-top:0}
-.jump{display:block;width:fit-content;margin-top:18px;padding-block:6px;font-weight:600;text-underline-offset:4px}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:#1f3d5c}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:44px}
 .item{text-decoration:none;display:block}
 .item img{width:100%;aspect-ratio:1.1;object-fit:cover;border-radius:6px}
@@ -120,7 +121,8 @@ li p{color:var(--ink-soft)}
 .close p{margin-top:14px;font-size:1.125rem}
 footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
 
-.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 6px 20px rgba(18,38,58,.3);transition:opacity .2s,visibility .2s,background .15s}
+.float{width:60px;height:60px;padding:0;border-radius:50%;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 6px 20px rgba(18,38,58,.3);transition:opacity .2s,visibility .2s,background .15s}
+.float svg{width:32px;height:32px}
 .float.off{opacity:0;visibility:hidden}
 
 @media(max-width:860px){
@@ -154,10 +156,9 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
 <main id="top">
   <section class="hero">
     <div class="hero-text">
-      <h1>Your new shed, up in 2 to 3 hours</h1>
+      <h1 data-main>Your new shed, up in 2 to 3 hours</h1>
       <p>Garden sheds, tool sheds and wendy houses in all shapes and sizes, from R3,000. Owen comes to you in Cape Town and surrounding areas, and delivery and installation are in the price.</p>
-      <a class="btn" data-wa data-main href="https://wa.me/27676619661"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp Owen for a price</a>
-      <a class="jump" href="#planner-section">Or design your shed first</a>
+      <a class="btn btn-dark" href="#planner-section">Design your shed</a>
     </div>
     <div class="hero-photo">
       <img src="images/shed-blocks-882.webp" width="882" height="945" fetchpriority="high" alt="Timber shed with a window and a plank door, raised on concrete blocks under trees">
@@ -254,7 +255,7 @@ footer{background:var(--ink);color:#c3d3e0;padding-block:28px}
 
 <footer><div class="wrap">Owen's Sheds, Cape Town and surrounding areas. Sheds from R3,000, including delivery and installation. Pay by cash or EFT.</div></footer>
 
-<a class="btn float off" data-wa href="https://wa.me/27676619661"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp Owen</a>
+<a class="btn float off" data-wa href="https://wa.me/27676619661" aria-label="WhatsApp Owen"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 // Owen's WhatsApp number: country code first, digits only. 082 123 4567 becomes "27821234567".
@@ -371,7 +372,7 @@ $("planner").addEventListener("input", draw);
 $("planner").addEventListener("submit", e => e.preventDefault());
 draw();
 
-// Floating button shows only when no other main WhatsApp button is on screen
+// Floating icon appears once the headline scrolls away, and hides while a large WhatsApp button is on screen
 const seen = new Set(), float = document.querySelector(".float");
 const io = new IntersectionObserver(es => {
   es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
